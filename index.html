@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Bài Tập: Dãy Tỉ Số Bằng Nhau</title>
+    
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Bảng màu Trung tính & Khoa học */
+            --bg-body: #F5F7FA;       /* Xám xanh nhạt */
+            --primary-color: #2C3E50; /* Xanh đen (Navy) */
+            --secondary-color: #34495E;
+            --accent-color: #2980B9;  /* Xanh dương */
+            --border-color: #D1D5DB;
+            --card-bg: #FFFFFF;
+            --success-color: #27AE60;
+            --error-color: #C0392B;
+            --hint-bg: #FFF3CD;
+            --hint-text: #856404;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--primary-color);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- Header Section --- */
+        .header {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 6px solid var(--accent-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .student-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #EEE;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .student-info label {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .student-info input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .student-info input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        /* --- Problem Card --- */
+        .problem-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .card-header {
+            background: #EDF2F7;
+            padding: 12px 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .question-content {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* --- Input Area --- */
+        .answer-area {
+            background: #FAFAFA;
+            padding: 20px;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-wrapper label {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .input-wrapper input {
+            width: 80px;
+            padding: 8px;
+            text-align: center;
+            font-size: 1.1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            color: var(--primary-color);
+        }
+
+        /* --- Buttons & Interactives --- */
+        .btn-check {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: auto; /* Push to right */
+            transition: background-color 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #2471A3;
+        }
+
+        .hint-section {
+            margin-bottom: 15px;
+        }
+
+        .btn-hint {
+            background: none;
+            border: none;
+            color: #7F8C8D;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        
+        .btn-hint:hover {
+            color: var(--accent-color);
+        }
+
+        .hint-content {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 15px;
+            background-color: var(--hint-bg);
+            color: var(--hint-text);
+            font-size: 0.95rem;
+            border-radius: 4px;
+            border-left: 3px solid #FFC107;
+        }
+
+        /* --- Solution & Feedback --- */
+        .feedback-msg {
+            display: none;
+            margin-top: 15px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .feedback-success { color: var(--success-color); }
+        .feedback-error { color: var(--error-color); }
+
+        .solution-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #F8FDF9;
+            border: 1px solid #D1E7DD;
+            border-radius: 6px;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .solution-title {
+            font-weight: 700;
+            color: var(--success-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #7F8C8D;
+            font-size: 1rem;
+            border-top: 1px solid #DDD;
+            padding-top: 20px;
+            font-style: italic;
+        }
+
+        /* Input States */
+        .input-correct {
+            border-color: var(--success-color) !important;
+            background-color: #F0FFF4 !important;
+            color: var(--success-color) !important;
+            font-weight: bold;
+        }
+        .input-wrong {
+            border-color: var(--error-color) !important;
+            background-color: #FEF2F2 !important;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Phiếu Học Tập: Đại Số 7</h1>
+        <p>Chuyên đề: Tính chất của Dãy Tỉ Số Bằng Nhau</p>
+        
+        <div class="student-info">
+            <label>Họ và tên học sinh:</label>
+            <input type="text" id="studentName" placeholder="Nhập họ tên...">
+        </div>
+    </div>
+
+    <div id="workbook-container"></div>
+
+    <div class="footer">
+        "Kiên trì và nỗ lực là chìa khóa của thành công. Hãy làm lại nếu sai nhé!"
+    </div>
+</div>
+
+<script>
+    // DỮ LIỆU BÀI TẬP (Giữ nguyên nội dung, chỉ thay đổi cách hiển thị)
+    const workbookData = [
+        // --- BÀI 1: CƠ BẢN TỔNG/HIỆU ---
+        {
+            id: "1a", title: "Bài 1a",
+            q: "Tìm hai số $x$ và $y$, biết: $\\dfrac{x}{13}=\\dfrac{y}{7}$ và $x+y=80$.",
+            hint: "Áp dụng tính chất dãy tỉ số bằng nhau cho tổng: $\\frac{x}{13}=\\frac{y}{7}=\\frac{x+y}{13+7}$.",
+            inputs: [{l:"x", a:52}, {l:"y", a:28}],
+            sol: `<strong>Lời giải:</strong><br>
+            Áp dụng tính chất dãy tỉ số bằng nhau:
+            $$ \\frac{x}{13} = \\frac{y}{7} = \\frac{x+y}{13+7} = \\frac{80}{20} = 4 $$
+            Suy ra:
+            <br>• $x = 4 \\cdot 13 = 52$
+            <br>• $y = 4 \\cdot 7 = 28$
+            <br><strong>Kết luận:</strong> $x = 52, y = 28$.`
+        },
+        {
+            id: "1b", title: "Bài 1b",
+            q: "Tìm hai số $a$ và $b$, biết: $\\dfrac{a}{3}=\\dfrac{b}{7}$ và $a-b=16$.",
+            hint: "Áp dụng tính chất dãy tỉ số bằng nhau cho hiệu: $\\frac{a}{3}=\\frac{b}{7}=\\frac{a-b}{3-7}$.",
+            inputs: [{l:"a", a:-12}, {l:"b", a:-28}],
+            sol: `<strong>Lời giải:</strong><br>
+            Áp dụng tính chất dãy tỉ số bằng nhau:
+            $$ \\frac{a}{3} = \\frac{b}{7} = \\frac{a-b}{3-7} = \\frac{16}{-4} = -4 $$
+            Suy ra:
+            <br>• $a = (-4) \\cdot 3 = -12$
+            <br>• $b = (-4) \\cdot 7 = -28$
+            <br><strong>Kết luận:</strong> $a = -12, b = -28$.`
+        },
+        {
+            id: "1c", title: "Bài 1c",
+            q: "Tìm hai số $a$ và $b$, biết: $\\dfrac{a}{11}=\\dfrac{b}{8}$ và $a+b=38$.",
+            hint: "Áp dụng tính chất dãy tỉ số bằng nhau cho tổng $a+b$.",
+            inputs: [{l:"a", a:22}, {l:"b", a:16}],
+            sol: `<strong>Lời giải:</strong><br>
+            Áp dụng tính chất dãy tỉ số bằng nhau:
+            $$ \\frac{a}{11} = \\frac{b}{8} = \\frac{a+b}{11+8} = \\frac{38}{19} = 2 $$
+            Suy ra:
+            <br>• $a = 2 \\cdot 11 = 22$
+            <br>• $b = 2 \\cdot 8 = 16$
+            <br><strong>Kết luận:</strong> $a = 22, b = 16$.`
+        },
+        {
+            id: "1d", title: "Bài 1d",
+            q: "Tìm hai số $a$ và $b$, biết: $\\dfrac{a}{15}=\\dfrac{b}{7}$ và $b-a=16$.",
+            hint: "Chú ý thứ tự phép trừ ở tử số là $b-a$, nên mẫu số tương ứng phải là $7-15$.",
+            inputs: [{l:"a", a:-30}, {l:"b", a:-14}],
+            sol: `<strong>Lời giải:</strong><br>
+            Áp dụng tính chất dãy tỉ số bằng nhau cho hiệu $b-a$:
+            $$ \\frac{a}{15} = \\frac{b}{7} = \\frac{b-a}{7-15} = \\frac{16}{-8} = -2 $$
+            Suy ra:
+            <br>• $a = (-2) \\cdot 15 = -30$
+            <br>• $b = (-2) \\cdot 7 = -14$
+            <br><strong>Kết luận:</strong> $a = -30, b = -14$.`
+        },
+        
+        // --- BÀI 2: DÃY 3 SỐ ---
+        {
+            id: "2a", title: "Bài 2a",
+            q: "Tìm các số $m,n,p$ biết: $m:n:p=6:8:9$ và $m-n+p=21$.",
+            hint: "Viết dưới dạng dãy tỉ số: $\\dfrac{m}{6}=\\dfrac{n}{8}=\\dfrac{p}{9}$. Sau đó áp dụng tính chất.",
+            inputs: [{l:"m", a:18}, {l:"n", a:24}, {l:"p", a:27}],
+            sol: `<strong>Lời giải:</strong><br>
+            Theo đề bài ta có: $\\frac{m}{6}=\\frac{n}{8}=\\frac{p}{9}$.
+            <br>Áp dụng tính chất dãy tỉ số bằng nhau:
+            $$ \\frac{m}{6} = \\frac{n}{8} = \\frac{p}{9} = \\frac{m-n+p}{6-8+9} = \\frac{21}{7} = 3 $$
+            Suy ra:
+            <br>• $m = 3 \\cdot 6 = 18$
+            <br>• $n = 3 \\cdot 8 = 24$
+            <br>• $p = 3 \\cdot 9 = 27$
+            <br><strong>Kết luận:</strong> $m=18, n=24, p=27$.`
+        },
+        {
+            id: "2b", title: "Bài 2b",
+            q: "Tìm ba số $a,b,c$ biết $\\dfrac{a}{2}=\\dfrac{b}{-4}=\\dfrac{c}{6}$ và $a-5b+4c=23$.",
+            hint: "Nhân hệ số vào tử và mẫu để xuất hiện $5b$ và $4c$: $\\dfrac{a}{2} = \\dfrac{5b}{-20} = \\dfrac{4c}{24}$.",
+            inputs: [{l:"a", a:1}, {l:"b", a:-2}, {l:"c", a:3}],
+            sol: `<strong>Lời giải:</strong><br>
+            Ta có: $\\frac{a}{2}=\\frac{b}{-4}=\\frac{c}{6} = \\frac{5b}{-20} = \\frac{4c}{24}$
+            <br>Áp dụng tính chất dãy tỉ số bằng nhau:
+            $$ ... = \\frac{a-5b+4c}{2-(-20)+24} = \\frac{23}{46} = 0.5 $$
+            Suy ra:
+            <br>• $a = 0.5 \\cdot 2 = 1$
+            <br>• $b = 0.5 \\cdot (-4) = -2$
+            <br>• $c = 0.5 \\cdot 6 = 3$
+            <br><strong>Kết luận:</strong> $a=1, b=-2, c=3$.`
+        },
+
+        // --- BÀI 3: BIẾN ĐỔI ---
+        {
+            id: "3a", title: "Bài 3a",
+            q: "Tìm $x,y$ biết: $\\dfrac{x}{6}=\\dfrac{y}{7}$ và $4x-y=34$.",
+            hint: "Biến đổi $\\frac{x}{6} = \\frac{4x}{24}$ để sử dụng giả thiết $4x-y$.",
+            inputs: [{l:"x", a:12}, {l:"y", a:14}],
+            sol: `<strong>Lời giải:</strong><br>
+            Ta có: $\\frac{x}{6}=\\frac{y}{7} \\Rightarrow \\frac{4x}{24}=\\frac{y}{7}$
+            <br>Áp dụng tính chất dãy tỉ số bằng nhau:
+            $$ \\frac{4x}{24} = \\frac{y}{7} = \\frac{4x-y}{24-7} = \\frac{34}{17} = 2 $$
+            Suy ra:
+            <br>• $\\frac{x}{6} = 2 \\Rightarrow x = 12$
+            <br>• $\\frac{y}{7} = 2 \\Rightarrow y = 14$
+            <br><strong>Kết luận:</strong> $x=12, y=14$.`
+        },
+        {
+            id: "3b", title: "Bài 3b (Dạng Tích)",
+            q: "Tìm hai số $x,y$ biết $\\dfrac{x}{y}=\\dfrac{2}{3}$ và $xy=24$. (Nhập 1 cặp nghiệm dương)",
+            hint: "Đặt $\\frac{x}{2}=\\frac{y}{3}=k \\Rightarrow x=2k, y=3k$. Thay vào tích $xy$.",
+            inputs: [{l:"x", a:4}, {l:"y", a:6}],
+            sol: `<strong>Lời giải:</strong><br>
+            Ta có $\\frac{x}{y}=\\frac{2}{3} \\Rightarrow \\frac{x}{2}=\\frac{y}{3}=k \\Rightarrow x=2k, y=3k$.
+            <br>Thay vào $xy=24$: $(2k)(3k)=24 \\Rightarrow 6k^2=24 \\Rightarrow k^2=4 \\Rightarrow k=\\pm 2$.
+            <br>• Với $k=2 \\Rightarrow x=4, y=6$.
+            <br>• Với $k=-2 \\Rightarrow x=-4, y=-6$.`
+        },
+        {
+            id: "3c", title: "Bài 3c (Dạng Lũy Thừa)",
+            q: "Tìm $x,y$ biết $\\dfrac{x}{-2}=\\dfrac{y}{3}$ và $x^2-y^2=-45$. (Nhập cặp nghiệm với $y>0$)",
+            hint: "Đặt $x=-2k, y=3k$. Thay vào $x^2-y^2$ để tìm k.",
+            inputs: [{l:"x", a:-6}, {l:"y", a:9}],
+            sol: `<strong>Lời giải:</strong><br>
+            Đặt $\\frac{x}{-2}=\\frac{y}{3}=k \\Rightarrow x=-2k, y=3k$.
+            <br>$x^2-y^2 = (-2k)^2 - (3k)^2 = 4k^2 - 9k^2 = -5k^2$.
+            <br>Theo đề: $-5k^2 = -45 \\Rightarrow k^2=9 \\Rightarrow k=\\pm 3$.
+            <br>• Với $k=3 \\Rightarrow x=-6, y=9$.
+            <br>• Với $k=-3 \\Rightarrow x=6, y=-9$.`
+        },
+
+        // --- BÀI TOÁN LỜI VĂN ---
+        {
+            id: "5", title: "Bài 5 (Thực tế)",
+            q: "Tỉ số số quả cam và số quả xoài là 2,5 (hay $\\frac{5}{2}$). Số quả cam nhiều hơn số quả xoài là 15. Tính số quả mỗi loại.",
+            hint: "Gọi Cam là x, Xoài là y. Ta có $\\frac{x}{y}=\\frac{5}{2} \\Rightarrow \\frac{x}{5}=\\frac{y}{2}$ và $x-y=15$.",
+            inputs: [{l:"Cam", a:25}, {l:"Xoài", a:10}],
+            sol: `<strong>Lời giải:</strong><br>
+            Gọi số quả cam là $x$, xoài là $y$ ($x,y \in \mathbb{N}^*$).
+            <br>Vì $\\frac{x}{y} = \\frac{5}{2} \\Rightarrow \\frac{x}{5} = \\frac{y}{2}$.
+            <br>Theo đề bài: $x - y = 15$.
+            <br>Áp dụng tính chất dãy tỉ số bằng nhau:
+            $$ \\frac{x}{5} = \\frac{y}{2} = \\frac{x-y}{5-2} = \\frac{15}{3} = 5 $$
+            Suy ra: $x = 25, y = 10$.`
+        },
+        {
+            id: "6", title: "Bài 6 (Thực tế)",
+            q: "Vở của Ánh, Ngọc, Hằng tỉ lệ với 9; 5; 7. Tổng số vở là 63. Tính vở mỗi bạn.",
+            hint: "Gọi số vở là a, b, c. Dãy tỉ số $\\frac{a}{9}=\\frac{b}{5}=\\frac{c}{7}$ và $a+b+c=63$.",
+            inputs: [{l:"Ánh", a:27}, {l:"Ngọc", a:15}, {l:"Hằng", a:21}],
+            sol: `<strong>Lời giải:</strong><br>
+            Giá trị chung của dãy tỉ số:
+            $$ \\frac{63}{9+5+7} = \\frac{63}{21} = 3 $$
+            Số vở của Ánh: $3.9 = 27$.
+            <br>Số vở của Ngọc: $3.5 = 15$.
+            <br>Số vở của Hằng: $3.7 = 21$.`
+        },
+        {
+            id: "7", title: "Bài 7 (Thực tế)",
+            q: "Tỉ số HS Nam và Nữ lớp 7A là $0,75$. Nam ít hơn Nữ 5 bạn. Tính số HS Nam, Nữ.",
+            hint: "Đổi $0,75 = \\frac{3}{4}$. Nam/Nữ = 3/4. Hiệu Nữ - Nam = 5.",
+            inputs: [{l:"Nam", a:15}, {l:"Nữ", a:20}],
+            sol: `<strong>Lời giải:</strong><br>
+            Đổi $0,75 = \\frac{3}{4}$. Suy ra $\\frac{Nam}{3} = \\frac{Nu}{4}$.
+            <br>Áp dụng tính chất dãy tỉ số bằng nhau cho hiệu:
+            $$ \\frac{Nam}{3} = \\frac{Nu}{4} = \\frac{Nu-Nam}{4-3} = \\frac{5}{1} = 5 $$
+            Suy ra: Nam = 15, Nữ = 20.`
+        }
+    ];
+
+    function renderWorkbook() {
+        const container = document.getElementById('workbook-container');
+        
+        workbookData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'problem-card';
+            
+            let inputsHtml = '';
+            item.inputs.forEach((inp, idx) => {
+                inputsHtml += `
+                    <div class="input-wrapper">
+                        <label>${inp.l} = </label>
+                        <input type="text" inputmode="numeric" id="inp_${item.id}_${idx}" placeholder="?">
+                    </div>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <span>📝 ${item.title}</span>
+                </div>
+                <div class="card-body">
+                    <div class="question-content">${item.q}</div>
+                    
+                    <div class="hint-section">
+                        <button class="btn-hint" onclick="toggleHint('${item.id}')">💡 Gợi ý hướng giải</button>
+                        <div id="hint_${item.id}" class="hint-content">${item.hint}</div>
+                    </div>
+
+                    <div class="answer-area">
+                        ${inputsHtml}
+                        <button class="btn-check" onclick="checkAnswer('${item.id}')">Kiểm tra</button>
+                    </div>
+                    
+                    <div id="feedback_${item.id}" class="feedback-msg"></div>
+
+                    <div id="sol_${item.id}" class="solution-box">
+                        <div class="solution-title">✨ Lời giải chi tiết:</div>
+                        <div class="solution-content">${item.sol}</div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+        
+        if(window.MathJax) MathJax.typesetPromise();
+    }
+
+    function toggleHint(id) {
+        const hint = document.getElementById(`hint_${id}`);
+        hint.style.display = hint.style.display === "block" ? "none" : "block";
+        if(window.MathJax) MathJax.typesetPromise();
+    }
+
+    function checkAnswer(id) {
+        const problem = workbookData.find(p => p.id === id);
+        const feedback = document.getElementById(`feedback_${id}`);
+        const solution = document.getElementById(`sol_${id}`);
+        let isCorrect = true;
+        
+        // Logic kiểm tra đặc biệt cho bài toán có 2 trường hợp (lũy thừa/tích)
+        let userValues = [];
+        problem.inputs.forEach((inp, idx) => {
+            let el = document.getElementById(`inp_${id}_${idx}`);
+            userValues.push(parseFloat(el.value));
+        });
+
+        // 1. Kiểm tra trường hợp chuẩn (dương)
+        let correctStandard = true;
+        for(let i=0; i<userValues.length; i++) {
+            if(userValues[i] !== problem.inputs[i].a) correctStandard = false;
+        }
+
+        // 2. Kiểm tra trường hợp đối dấu (âm) - Cho bài 3b, 3c, 4b
+        let correctAlternative = true;
+        if(['3b', '3c', '4b'].includes(id)) {
+             for(let i=0; i<userValues.length; i++) {
+                if(userValues[i] !== -problem.inputs[i].a) correctAlternative = false;
+            }
+        } else {
+            correctAlternative = false;
+        }
+
+        if (correctStandard || correctAlternative) {
+            // Đúng
+            feedback.className = "feedback-msg feedback-success";
+            feedback.innerHTML = "Chính xác! Giỏi lắm! 🎉";
+            feedback.style.display = "block";
+            solution.style.display = "block";
+            
+            problem.inputs.forEach((inp, idx) => {
+                document.getElementById(`inp_${id}_${idx}`).className = "input-correct";
+            });
+            
+            if(window.MathJax) MathJax.typesetPromise();
+            triggerConfetti();
+
+        } else {
+            // Sai
+            feedback.className = "feedback-msg feedback-error";
+            feedback.innerHTML = "Chưa đúng rồi. Con kiểm tra lại tính toán nhé! 💪";
+            feedback.style.display = "block";
+            solution.style.display = "none";
+            
+            problem.inputs.forEach((inp, idx) => {
+                document.getElementById(`inp_${id}_${idx}`).className = "input-wrong";
+            });
+        }
+    }
+
+    function triggerConfetti() {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    }
+
+    window.onload = renderWorkbook;
+
+</script>
+
+</body>
+</html>
